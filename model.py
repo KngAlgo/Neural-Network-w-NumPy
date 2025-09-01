@@ -10,7 +10,7 @@ np.random.seed(42)
 
 
 class NeuralNetwork():
-    def __init__(self, bias, neuron_list):
+    def __init__(self, neuron_list):
         self.weights = []
         self.bias = []
         self.neurons = neuron_list
@@ -136,7 +136,7 @@ class NeuralNetwork():
         # Binary Classification - remember
         activations, _ = self.call(x)
         predictions = activations[-1]
-        return (f"Classification: {(predictions > 0.5).astype(int)}")
+        return (predictions > 0.5).astype(int)
     
     def predict_proba(self, x):
         # Get actual probability 
@@ -149,8 +149,8 @@ if __name__ == "__main__":
     print("=== TESTING NEURAL NETWORK ===")
     
     # Create sample data
-    X, y = make_classification(n_samples=1000, n_features=4, n_redundant=0, 
-                              n_informative=4, random_state=42)
+    X, y = make_classification(n_samples=10000, n_features=5, n_redundant=0, 
+                              n_informative=5, random_state=42)
     
     # Reshape for your network (features as rows, samples as columns)
     X = X.T  # Shape: (4, 1000)
@@ -167,11 +167,10 @@ if __name__ == "__main__":
     X_test = scaler.transform(X_test.T).T
     
     # Create and train network
-    network = NeuralNetwork([4, 8, 4, 1])  # Note: fix constructor call
-    print(f"Network created with architecture: [4, 8, 4, 1]")
+    network = NeuralNetwork([5, 16, 8, 1])  # Note: fix constructor call
     
     # Train
-    costs = network.train(X_train, y_train, epochs=500, learning_rate=0.1)
+    costs = network.train(X_train, y_train, epochs=1000, learning_rate=0.3)
     
     # Test predictions
     train_predictions = network.predict(X_train)
